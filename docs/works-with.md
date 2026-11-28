@@ -22,7 +22,7 @@ Menus change often, so the names below are a guide. Some apps only allow this on
 | [Mistral Le Chat](#mistral-le-chat) | Supports MCP standards |
 | [Replit](#replit) | Supports MCP standards |
 | [v0](#v0) | Supports MCP standards |
-| [Claude Code](#claude-code) | Supports MCP standards |
+| [Claude Code](#claude-code) | Tested |
 | [OpenAI Codex](#openai-codex) | Supports MCP standards |
 | [Cursor](#cursor) | Supports MCP standards |
 | [VS Code with GitHub Copilot](#vs-code-with-github-copilot) | Supports MCP standards |
@@ -94,6 +94,35 @@ Adding the connector, signing in, and listing and reading your sites. Creating a
 2. Open **gemini.google.com/devmode**, create a new app, paste the address and save.
 3. In a chat, type **@Publish With Chat** and ask for your site.
 4. Gemini stops after a few steps. If it pauses, tell it to carry on.
+
+_We have tested this ourselves._
+
+### Claude Code
+
+**Status:** Tested
+
+**What you need**
+
+- Claude Code installed. Nothing else is stated for web (HTTP) servers.
+
+**What we have checked**
+
+Making a website and getting a preview, putting it live, and later, from a new session, listing your sites, reading the live page, changing it and publishing the update.
+
+```bash
+claude mcp add --transport http publish-with-chat https://api.publishwith.chat/mcp
+```
+
+**Steps**
+
+1. Run the command above. Add `--scope user` to use it in every project. In the Claude desktop app you can instead add it under **Settings**, then **Connectors**.
+2. Sign in: start `claude`, run `/mcp`, pick the server and sign in in the browser (or run `claude mcp login publish-with-chat`). In the desktop app, open the connector and click **Connect**.
+3. Check with `claude mcp list`. It should say Connected.
+
+**If it does not work**
+
+- Sign-in cannot be completed in a non-interactive run. Sign in once from an interactive session first.
+- The connector can show as connected before you have signed in. If Claude Code says it needs authentication when you ask about your sites, open the connector and click Connect (or run `/mcp`) to sign in.
 
 _We have tested this ourselves._
 
@@ -222,30 +251,6 @@ _Steps from [Replit documentation: connect via MCP](https://docs.replit.com/buil
 _Steps from [v0 documentation: MCP](https://v0.app/docs/MCP), checked 24 November 2026. Not tested by us yet._
 
 ## For developers
-
-### Claude Code
-
-**Status:** Supports MCP standards (not tested with Publish with chat yet)
-
-**What you need**
-
-- Claude Code installed. Nothing else is stated for web (HTTP) servers.
-
-```bash
-claude mcp add --transport http publish-with-chat https://api.publishwith.chat/mcp
-```
-
-**Steps**
-
-1. Run the command above. Add `--scope user` to use it in every project.
-2. Start `claude`, run `/mcp`, pick the server and sign in in the browser. Or run `claude mcp login publish-with-chat`.
-3. Check with `claude mcp list`. It should say Connected.
-
-**If it does not work**
-
-- Sign-in cannot be completed in a non-interactive run. Sign in once from an interactive session first.
-
-_Steps from [Claude Code documentation: MCP](https://code.claude.com/docs/en/mcp), checked 24 November 2026. Not tested by us yet._
 
 ### OpenAI Codex
 
